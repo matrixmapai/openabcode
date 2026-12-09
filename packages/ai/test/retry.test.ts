@@ -37,6 +37,26 @@ describe("provider retry classification", () => {
 		).toBe(true);
 	});
 
+	it("retries the OpenABCode account concurrency limit but not unreconciled billing holds", () => {
+		expect(
+			isRetryableAssistantError(
+				fauxAssistantMessage("", {
+					stopReason: "error",
+					errorMessage: "OpenABCode account concurrent request limit reached (10 in flight); retry shortly",
+				}),
+			),
+		).toBe(true);
+		expect(
+			isRetryableAssistantError(
+				fauxAssistantMessage("", {
+					stopReason: "error",
+					errorMessage:
+						"402 OpenABCode account has 3 requests awaiting billing reconciliation; contact service@openabcode.com",
+				}),
+			),
+		).toBe(false);
+	});
+
 	it("keeps provider limit errors non-retryable", () => {
 		expect(
 			isRetryableAssistantError(

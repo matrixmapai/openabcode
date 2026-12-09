@@ -27,6 +27,8 @@ const RETRYABLE_PROVIDER_ERROR_PATTERN = buildProviderErrorPattern([
 	// Generic provider load, HTTP status, and server-side transient failures.
 	"overloaded",
 	"rate.?limit",
+	// OpenABCode gateway: per-account in-flight request limit (429 + Retry-After), transient.
+	"concurrent request limit",
 	"too many requests",
 	"429",
 	"500",

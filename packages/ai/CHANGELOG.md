@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Retry the OpenABCode gateway per-account concurrency limit (`429 concurrent request limit reached`) with backoff instead of failing immediately.
+
 ## [1.3.1] - 2026-11-07
 
 ### Fixed
