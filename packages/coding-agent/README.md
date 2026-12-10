@@ -61,7 +61,7 @@ Installer alternative:
 curl -fsSL https://openabcode.com/install.sh | sh
 ```
 
-Use the OpenABCode AI gateway (one account for ChatGPT, Claude, and Gemini models). Create an API key at [openabcode.com/app/api-keys](https://openabcode.com/app/api-keys), then:
+Use the OpenABCode AI gateway (one account for ChatGPT, Claude, and Gemini models). Create an API key at [openabcode.com/dashboard/api-keys](https://openabcode.com/dashboard/api-keys), then:
 
 ```bash
 openabcode
