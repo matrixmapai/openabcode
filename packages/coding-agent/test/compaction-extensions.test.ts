@@ -86,7 +86,7 @@ describe.skipIf(!API_KEY)("Compaction extensions", () => {
 	}
 
 	function createSession(extensions: Extension[]) {
-		const model = getModel("anthropic", "claude-sonnet-4-5")!;
+		const model = getModel("anthropic", "claude-opus-4-5")!;
 		const agent = new Agent({
 			getApiKey: () => API_KEY,
 			initialState: {

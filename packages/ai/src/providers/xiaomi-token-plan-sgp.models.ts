@@ -4,42 +4,6 @@
 import type { Model } from "../types.ts";
 
 export const XIAOMI_TOKEN_PLAN_SGP_MODELS = {
-	"mimo-v2.5": {
-		id: "mimo-v2.5",
-		name: "MiMo-V2.5",
-		api: "openai-completions",
-		provider: "xiaomi-token-plan-sgp",
-		baseUrl: "https://token-plan-sgp.xiaomimimo.com/v1",
-		compat: {"requiresReasoningContentOnAssistantMessages":true,"thinkingFormat":"deepseek"},
-		reasoning: true,
-		input: ["text", "image"],
-		cost: {
-			input: 0,
-			output: 0,
-			cacheRead: 0,
-			cacheWrite: 0,
-		},
-		contextWindow: 1048576,
-		maxTokens: 131072,
-	} satisfies Model<"openai-completions">,
-	"mimo-v2.5-pro": {
-		id: "mimo-v2.5-pro",
-		name: "MiMo-V2.5-Pro",
-		api: "openai-completions",
-		provider: "xiaomi-token-plan-sgp",
-		baseUrl: "https://token-plan-sgp.xiaomimimo.com/v1",
-		compat: {"requiresReasoningContentOnAssistantMessages":true,"thinkingFormat":"deepseek"},
-		reasoning: true,
-		input: ["text"],
-		cost: {
-			input: 0,
-			output: 0,
-			cacheRead: 0,
-			cacheWrite: 0,
-		},
-		contextWindow: 1048576,
-		maxTokens: 131072,
-	} satisfies Model<"openai-completions">,
 	"mimo-v2.6-flash": {
 		id: "mimo-v2.6-flash",
 		name: "MiMo-V2.6-Flash",
@@ -61,6 +25,24 @@ export const XIAOMI_TOKEN_PLAN_SGP_MODELS = {
 	"mimo-v2.6-pro": {
 		id: "mimo-v2.6-pro",
 		name: "MiMo-V2.6-Pro",
+		api: "openai-completions",
+		provider: "xiaomi-token-plan-sgp",
+		baseUrl: "https://token-plan-sgp.xiaomimimo.com/v1",
+		compat: {"requiresReasoningContentOnAssistantMessages":true,"thinkingFormat":"deepseek"},
+		reasoning: true,
+		input: ["text", "image"],
+		cost: {
+			input: 0,
+			output: 0,
+			cacheRead: 0,
+			cacheWrite: 0,
+		},
+		contextWindow: 1048576,
+		maxTokens: 131072,
+	} satisfies Model<"openai-completions">,
+	"mimo-v2.6-pro-ultraspeed": {
+		id: "mimo-v2.6-pro-ultraspeed",
+		name: "MiMo-V2.6-Pro-UltraSpeed",
 		api: "openai-completions",
 		provider: "xiaomi-token-plan-sgp",
 		baseUrl: "https://token-plan-sgp.xiaomimimo.com/v1",
