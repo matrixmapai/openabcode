@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `/login` and `/logout` list OpenABCode Gateway first; other providers remain sorted by name.
+
 ### Fixed
 
 - After `/logout`, OpenABCode Gateway no longer shows "✓ key in models.json" and no longer sends the literal string `OPENABCODE_API_KEY` as its API key; it now reads `$OPENABCODE_API_KEY` or the `/login` credential.

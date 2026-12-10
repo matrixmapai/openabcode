@@ -4,7 +4,7 @@ import { AuthStorage } from "../src/core/auth-storage.ts";
 import { KeybindingsManager } from "../src/core/keybindings.ts";
 import { BUILT_IN_PROVIDER_DISPLAY_NAMES } from "../src/core/provider-display-names.ts";
 import { OAuthSelectorComponent } from "../src/modes/interactive/components/oauth-selector.ts";
-import { isApiKeyLoginProvider } from "../src/modes/interactive/interactive-mode.ts";
+import { compareProviderOptions, isApiKeyLoginProvider } from "../src/modes/interactive/interactive-mode.ts";
 import { initTheme } from "../src/modes/interactive/theme/theme.ts";
 import { stripAnsi } from "../src/utils/ansi.ts";
 
@@ -133,5 +133,21 @@ describe("OAuthSelectorComponent", () => {
 		expect(output).toContain("op-proxy");
 		expect(output).toContain("✓ command in models.json");
 		expect(output).not.toContain("unconfigured");
+	});
+
+	it("pins OpenABCode Gateway to the top of provider lists", () => {
+		const providers = [
+			{ id: "anthropic", name: "Anthropic" },
+			{ id: "openai", name: "OpenAI" },
+			{ id: "openabcode", name: "OpenABCode Gateway" },
+			{ id: "amazon-bedrock", name: "Amazon Bedrock" },
+		];
+
+		expect([...providers].sort(compareProviderOptions).map((provider) => provider.id)).toEqual([
+			"openabcode",
+			"amazon-bedrock",
+			"anthropic",
+			"openai",
+		]);
 	});
 });

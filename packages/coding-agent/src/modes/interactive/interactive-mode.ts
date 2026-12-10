@@ -307,6 +307,17 @@ type LoginProviderCompletionOption = {
 
 const AUTH_TYPE_ORDER = { oauth: 0, api_key: 1 } satisfies Record<AuthSelectorProvider["authType"], number>;
 
+/** Providers pinned to the top of /login and /logout lists, in this order; the rest sort by name. */
+const PINNED_PROVIDER_IDS = ["openabcode"];
+
+export function compareProviderOptions(a: { id: string; name: string }, b: { id: string; name: string }): number {
+	const rank = (id: string) => {
+		const index = PINNED_PROVIDER_IDS.indexOf(id);
+		return index === -1 ? PINNED_PROVIDER_IDS.length : index;
+	};
+	return rank(a.id) - rank(b.id) || a.name.localeCompare(b.name);
+}
+
 function createFuzzyAutocompleteItems<T>(
 	items: T[],
 	prefix: string,
@@ -337,7 +348,7 @@ function getLoginProviderCompletionOptions(
 			authTypes: [provider.authType],
 		});
 	}
-	return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
+	return Array.from(byId.values()).sort(compareProviderOptions);
 }
 
 function getLoginProviderSearchText(provider: LoginProviderCompletionOption): string {
@@ -5010,7 +5021,7 @@ export class InteractiveMode {
 		}
 
 		const filteredOptions = authType ? options.filter((option) => option.authType === authType) : options;
-		return filteredOptions.sort((a, b) => a.name.localeCompare(b.name));
+		return filteredOptions.sort(compareProviderOptions);
 	}
 
 	private getLogoutProviderOptions(): AuthSelectorProvider[] {
@@ -5029,7 +5040,7 @@ export class InteractiveMode {
 			});
 		}
 
-		return options.sort((a, b) => a.name.localeCompare(b.name));
+		return options.sort(compareProviderOptions);
 	}
 
 	private findLoginProviderOptions(providerRef: string): AuthSelectorProvider[] {
