@@ -923,7 +923,10 @@ export class ModelRegistry {
 			this.registerProvider(OPENABCODE_PROVIDER_ID, {
 				name: "OpenABCode Gateway",
 				baseUrl,
-				apiKey: "OPENABCODE_API_KEY",
+				// Env reference, not a literal: credentials come from /login (auth.json) or
+				// $OPENABCODE_API_KEY. A bare "OPENABCODE_API_KEY" would be treated as a literal key,
+				// so logged-out users were shown "key in models.json" and sent that string as the key.
+				apiKey: "$OPENABCODE_API_KEY",
 				api: "openai-completions",
 				models: remoteModels.map((m) => ({
 					id: m.id,
