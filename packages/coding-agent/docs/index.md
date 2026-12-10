@@ -1,6 +1,6 @@
 # Overview
 
-**OpenABCode** is an LLM-routing coding agent that dynamically routes tasks to the best-suited models:
+**OpenABCode** is a coding agent that dynamically routes tasks to the best-fit models:
 
 - Google ecosystem–related coding tasks are routed to Gemini.
 
