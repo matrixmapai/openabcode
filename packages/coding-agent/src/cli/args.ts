@@ -380,7 +380,7 @@ ${chalk.bold("Environment Variables:")}
   OPENABCODE_PACKAGE_DIR                   - Override package directory (for Nix/Guix store paths)
   OPENABCODE_OFFLINE                       - Disable startup network operations when set to 1/true/yes
   OPENABCODE_TELEMETRY                     - Override install telemetry when set to 1/true/yes or 0/false/no
-  OPENABCODE_SHARE_VIEWER_URL              - Base URL for /share command (default: https://openabcode.com/session/)
+  OPENABCODE_SHARE_VIEWER_URL              - Optional viewer base URL for /share links (default: none, gist link only)
 
 ${chalk.bold("Built-in Tool Names:")}
   read   - Read file contents

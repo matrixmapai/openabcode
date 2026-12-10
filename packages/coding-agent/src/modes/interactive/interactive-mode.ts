@@ -5767,9 +5767,13 @@ export class InteractiveMode {
 				return;
 			}
 
-			// Create the preview URL
+			// Only link a viewer when one is configured (no hosted viewer by default).
 			const previewUrl = getShareViewerUrl(gistId);
-			this.showStatus(`Share URL: ${previewUrl}\nGist: ${gistUrl}`);
+			this.showStatus(
+				previewUrl
+					? `Share URL: ${previewUrl}\nGist: ${gistUrl}`
+					: `Gist: ${gistUrl}\nSecret gist: anyone with the link can view it. Download the HTML file to open it in a browser.`,
+			);
 		} catch (error: unknown) {
 			if (!loader.signal.aborted) {
 				restoreEditor();

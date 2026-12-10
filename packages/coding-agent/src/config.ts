@@ -499,12 +499,14 @@ export function expandTildePath(path: string): string {
 	return normalizePath(path);
 }
 
-const DEFAULT_SHARE_VIEWER_URL = "https://openabcode.com/session/";
-
-/** Get the share viewer URL for a gist ID */
-export function getShareViewerUrl(gistId: string): string {
-	const baseUrl = process.env.OPENABCODE_SHARE_VIEWER_URL || DEFAULT_SHARE_VIEWER_URL;
-	return `${baseUrl}#${gistId}`;
+/**
+ * Get the share viewer URL for a gist ID, or undefined when no viewer is configured.
+ * There is no hosted viewer by default; set OPENABCODE_SHARE_VIEWER_URL to a viewer that
+ * renders `<base>#<gistId>`.
+ */
+export function getShareViewerUrl(gistId: string): string | undefined {
+	const baseUrl = process.env.OPENABCODE_SHARE_VIEWER_URL?.trim();
+	return baseUrl ? `${baseUrl}#${gistId}` : undefined;
 }
 
 // =============================================================================
