@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Breaking Changes
+
+- Removed the built-in `opencode` (OpenCode Zen) and `opencode-go` (OpenCode Go) providers and their model catalogs; `OPENCODE_API_KEY` is no longer read. Use a custom provider in `models.json` to keep using these endpoints.
+
 ## [1.3.1] - 2026-11-07
 
 ### Fixed

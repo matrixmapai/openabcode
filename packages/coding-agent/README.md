@@ -110,8 +110,6 @@ For each built-in provider, openabcode maintains a list of tool-capable models, 
 - Vercel AI Gateway
 - ZAI Coding Plan (Global)
 - ZAI Coding Plan (China)
-- OpenCode Zen
-- OpenCode Go
 - Hugging Face
 - Fireworks
 - Together AI
