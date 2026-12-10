@@ -880,6 +880,50 @@ describe("ModelRegistry", () => {
 		});
 	});
 
+	describe("OpenABCode gateway model sync", () => {
+		const gatewayModels = {
+			providers: {
+				openabcode: {
+					models: [{ id: "claude-haiku-5-5", name: "Claude Haiku 5.5", reasoning: true, input: ["text"] }],
+				},
+			},
+		};
+
+		afterEach(() => {
+			vi.unstubAllGlobals();
+			vi.unstubAllEnvs();
+		});
+
+		test("reports the gateway as unconfigured after logout instead of a models.json key", async () => {
+			vi.stubEnv("OPENABCODE_API_KEY", "");
+			vi.stubGlobal(
+				"fetch",
+				vi.fn(async () => Response.json(gatewayModels)),
+			);
+			const registry = ModelRegistry.create(authStorage, modelsJsonPath);
+
+			expect(await registry.syncOpenABCodeModels()).toBe(true);
+			expect(registry.getProviderAuthStatus("openabcode")).toEqual({ configured: false });
+			expect(await registry.getApiKeyForProvider("openabcode")).toBeUndefined();
+		});
+
+		test("uses OPENABCODE_API_KEY from the environment when set", async () => {
+			vi.stubEnv("OPENABCODE_API_KEY", "ck_test");
+			vi.stubGlobal(
+				"fetch",
+				vi.fn(async () => Response.json(gatewayModels)),
+			);
+			const registry = ModelRegistry.create(authStorage, modelsJsonPath);
+
+			expect(await registry.syncOpenABCodeModels()).toBe(true);
+			expect(registry.getProviderAuthStatus("openabcode")).toMatchObject({
+				configured: true,
+				source: "environment",
+			});
+			expect(await registry.getApiKeyForProvider("openabcode")).toBe("ck_test");
+		});
+	});
+
 	describe("dynamic provider lifecycle", () => {
 		test("getProviderDisplayName resolves registered, OAuth, built-in, and fallback names", () => {
 			const registry = ModelRegistry.create(authStorage, modelsJsonPath);
