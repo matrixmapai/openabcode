@@ -281,11 +281,11 @@ describe("AuthStorage", () => {
 
 			try {
 				writeAuthJson({
-					opencode: { type: "api_key", key: "public" },
+					"example-provider": { type: "api_key", key: "public" },
 				});
 
 				authStorage = AuthStorage.create(authJsonPath);
-				const apiKey = await authStorage.getApiKey("opencode");
+				const apiKey = await authStorage.getApiKey("example-provider");
 
 				expect(apiKey).toBe("public");
 			} finally {

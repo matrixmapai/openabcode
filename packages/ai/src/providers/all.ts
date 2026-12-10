@@ -26,8 +26,6 @@ import { nvidiaProvider } from "./nvidia.ts";
 import { openabcodeProvider } from "./openabcode.ts";
 import { openaiProvider } from "./openai.ts";
 import { openaiCodexProvider } from "./openai-codex.ts";
-import { opencodeProvider } from "./opencode.ts";
-import { opencodeGoProvider } from "./opencode-go.ts";
 import { openrouterProvider } from "./openrouter.ts";
 import { openrouterImagesProvider } from "./openrouter-images.ts";
 import { togetherProvider } from "./together.ts";
@@ -94,8 +92,6 @@ export function builtinProviders(): Provider[] {
 		openabcodeProvider(),
 		openaiProvider(),
 		openaiCodexProvider(),
-		opencodeProvider(),
-		opencodeGoProvider(),
 		openrouterProvider(),
 		togetherProvider(),
 		vercelAIGatewayProvider(),

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Breaking Changes
+
+- Removed the built-in OpenCode Zen (`opencode`) and OpenCode Go (`opencode-go`) providers, their default models, `x-opencode-*` session headers and the related easter egg.
+
 ## [1.3.1] - 2026-11-07
 
 ### New Features

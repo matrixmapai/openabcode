@@ -56,8 +56,6 @@ export type KnownProvider =
 	| "huggingface"
 	| "fireworks"
 	| "together"
-	| "opencode"
-	| "opencode-go"
 	| "kimi-coding"
 	| "cloudflare-workers-ai"
 	| "cloudflare-ai-gateway"

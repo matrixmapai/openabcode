@@ -1,7 +1,7 @@
 /**
  * Tool Call ID Normalization Tests
  *
- * Tests that tool call IDs from OpenAI Responses API (github-copilot, openai-codex, opencode)
+ * Tests that tool call IDs from OpenAI Responses API (github-copilot, openai-codex)
  * are properly normalized when sent to other providers.
  *
  * OpenAI Responses API generates IDs in format: {call_id}|{id}

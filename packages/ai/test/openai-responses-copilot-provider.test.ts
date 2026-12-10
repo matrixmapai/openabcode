@@ -214,7 +214,7 @@ describe("openai-responses provider defaults", () => {
 	it("sets cache-affinity headers for proxy OpenAI Responses requests with a sessionId", async () => {
 		const proxyModel: Model<"openai-responses"> = {
 			...getModel("openai", "gpt-5.4"),
-			provider: "opencode",
+			provider: "custom-proxy",
 			baseUrl: "https://proxy.example.com/v1",
 		};
 		const captured = await captureOpenAIResponseHeaders({ sessionId: "session-123" }, proxyModel);
@@ -225,7 +225,7 @@ describe("openai-responses provider defaults", () => {
 	it("can omit the session_id header while preserving other cache-affinity headers", async () => {
 		const proxyModel: Model<"openai-responses"> = {
 			...getModel("openai", "gpt-5.4"),
-			provider: "opencode",
+			provider: "custom-proxy",
 			baseUrl: "https://proxy.example.com/v1",
 			compat: { sendSessionIdHeader: false },
 		};
