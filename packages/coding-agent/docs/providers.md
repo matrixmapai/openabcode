@@ -73,6 +73,7 @@ openabcode
 
 | Provider | Environment Variable | `auth.json` key |
 |----------|----------------------|------------------|
+| OpenABCode Gateway | `OPENABCODE_API_KEY` (optional `OPENABCODE_BASE_URL`) | `openabcode` |
 | Anthropic | `ANTHROPIC_API_KEY` | `anthropic` |
 | Ant Ling | `ANT_LING_API_KEY` | `ant-ling` |
 | Azure OpenAI Responses | `AZURE_OPENAI_API_KEY` | `azure-openai-responses` |

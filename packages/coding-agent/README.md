@@ -17,7 +17,7 @@ Adapt openabcode to your workflows, not the other way around, without having to 
 
 OpenABCode ships with powerful defaults but skips features like sub agents and plan mode. Instead, you can ask openabcode to build what you want or install a third party openabcode package that matches your workflow.
 
-OpenABCode runs in four modes: interactive, print or JSON, RPC for process integration, and an SDK for embedding in your own apps. See [openclaw/openclaw](https://github.com/openclaw/openclaw) for a real-world SDK integration.
+OpenABCode runs in four modes: interactive, print or JSON, RPC for process integration, and an SDK for embedding in your own apps.
 
 ## Table of Contents
 
@@ -61,7 +61,21 @@ Installer alternative:
 curl -fsSL https://openabcode.com/install.sh | sh
 ```
 
-Authenticate with an API key:
+Use the OpenABCode AI gateway (one account for ChatGPT, Claude, and Gemini models). Create an API key at [openabcode.com/app/api-keys](https://openabcode.com/app/api-keys), then:
+
+```bash
+openabcode
+/login  # Select "OpenABCode Gateway" and paste the key
+```
+
+Or set it as an environment variable:
+
+```bash
+export OPENABCODE_API_KEY=...
+openabcode
+```
+
+Or bring your own provider API key:
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -91,10 +105,11 @@ For each built-in provider, openabcode maintains a list of tool-capable models, 
 - GitHub Copilot
 
 **API keys:**
+- OpenABCode Gateway (hosted ChatGPT, Claude, and Gemini models; `OPENABCODE_API_KEY`)
 - Anthropic
 - Ant Ling
 - OpenAI
-- Azure OpenAI
+- Azure OpenAI Responses
 - DeepSeek
 - NVIDIA NIM
 - Google Gemini
@@ -143,7 +158,7 @@ At least two configured families are required. With one family missing, Route en
 When Route is on, the footer shows the configured execution models:
 
 ```text
-Route · gpt-5.5 · gemini-3.5-flash · claude-opus-4.8
+Route · gpt-5.5 · gemini-3.5-flash · claude-opus-4-8
 ```
 
 These are the available Route choices, not the latest classification result. Every completed classification is persisted in the session JSONL as an `openabcode-routing` entry with the routing method (heuristic, sticky, or classifier), matched signals, selected family, execution model, previous model, and timestamp. Manually switching to a different family right after an auto-routed turn is recorded as an `openabcode-routing-feedback` entry, and Route resumes from that family when re-enabled.
@@ -184,7 +199,7 @@ Type `/` in the editor to trigger commands. [Extensions](#extensions) can regist
 
 | Command | Description |
 |---------|-------------|
-| `/login`, `/logout` | OAuth authentication |
+| `/login`, `/logout` | Configure or remove provider authentication (subscription sign-in or API key) |
 | `/mcp` | Manage MCP servers: sign in, reconnect, enable or disable, and change exposure |
 | `/model` | Switch models |
 | `/route [on\|off\|status]` | Open the Route dashboard, or toggle/inspect task routing directly |
@@ -202,7 +217,6 @@ Type `/` in the editor to trigger commands. [Extensions](#extensions) can regist
 | `/copy` | Copy last assistant message to clipboard |
 | `/export [file]` | Export session to HTML or JSONL file |
 | `/import <file>` | Import and resume a session from a JSONL file |
-| `/share` | Upload as private GitHub gist with shareable HTML link |
 | `/reload` | Reload keybindings, extensions, skills, prompts, themes, and context files |
 | `/hotkeys` | Show all keyboard shortcuts |
 | `/changelog` | Display version history |
@@ -423,7 +437,7 @@ Place in `~/.openabcode/agent/themes/`, `.openabcode/themes/`, or a [openabcode 
 
 ### OpenABCode Packages
 
-Bundle and share extensions, skills, prompts, and themes via npm or git. Find packages on [npmjs.com](https://www.npmjs.com/search?q=keywords%3Api-package) or [Discord](https://discord.com/channels/1456806362351669492/1457744485428629628).
+Bundle and share extensions, skills, prompts, and themes via npm or git. Find packages on [npmjs.com](https://www.npmjs.com/search?q=keywords%3Aopenabcode-package).
 
 > **Security:** OpenABCode packages run with full system access. Extensions execute arbitrary code, and skills can instruct the model to perform any action including running executables. Review source code before installing third-party packages.
 
@@ -682,6 +696,8 @@ openabcode --thinking high "Solve this complex problem"
 
 | Variable | Description |
 |----------|-------------|
+| `OPENABCODE_API_KEY` | API key for the OpenABCode Gateway (alternative to `/login`) |
+| `OPENABCODE_BASE_URL` | Override the OpenABCode Gateway URL (default: `https://api.openabcode.com/v1`) |
 | `OPENABCODE_CODING_AGENT_DIR` | Override config directory (default: `~/.openabcode/agent`) |
 | `OPENABCODE_CODING_AGENT_SESSION_DIR` | Override session storage directory (overridden by `--session-dir`) |
 | `OPENABCODE_PACKAGE_DIR` | Override package directory (useful for Nix/Guix where store paths tokenize poorly) |
