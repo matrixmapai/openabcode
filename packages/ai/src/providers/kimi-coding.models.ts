@@ -20,7 +20,7 @@ export const KIMI_CODING_MODELS = {
 			cacheWrite: 0,
 		},
 		contextWindow: 1048576,
-		maxTokens: 131072,
+		maxTokens: 1048576,
 	} satisfies Model<"anthropic-messages">,
 	"k3-256k": {
 		id: "k3-256k",
@@ -38,7 +38,7 @@ export const KIMI_CODING_MODELS = {
 			cacheWrite: 0,
 		},
 		contextWindow: 262144,
-		maxTokens: 131072,
+		maxTokens: 262144,
 	} satisfies Model<"anthropic-messages">,
 	"k3.1-pro": {
 		id: "k3.1-pro",
@@ -56,7 +56,7 @@ export const KIMI_CODING_MODELS = {
 			cacheWrite: 0,
 		},
 		contextWindow: 1048576,
-		maxTokens: 131072,
+		maxTokens: 1048576,
 	} satisfies Model<"anthropic-messages">,
 	"k3.1-pro-highspeed": {
 		id: "k3.1-pro-highspeed",
@@ -74,7 +74,7 @@ export const KIMI_CODING_MODELS = {
 			cacheWrite: 0,
 		},
 		contextWindow: 1048576,
-		maxTokens: 131072,
+		maxTokens: 1048576,
 	} satisfies Model<"anthropic-messages">,
 	"kimi-for-coding": {
 		id: "kimi-for-coding",

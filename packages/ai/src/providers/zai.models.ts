@@ -19,7 +19,7 @@ export const ZAI_MODELS = {
 			cacheRead: 0,
 			cacheWrite: 0,
 		},
-		contextWindow: 204800,
+		contextWindow: 202752,
 		maxTokens: 131072,
 	} satisfies Model<"openai-completions">,
 	"glm-5-turbo": {
@@ -37,7 +37,7 @@ export const ZAI_MODELS = {
 			cacheRead: 0,
 			cacheWrite: 0,
 		},
-		contextWindow: 200000,
+		contextWindow: 202752,
 		maxTokens: 131072,
 	} satisfies Model<"openai-completions">,
 	"glm-5.2": {
@@ -122,6 +122,24 @@ export const ZAI_MODELS = {
 		compat: {"supportsStore":false,"supportsDeveloperRole":false,"supportsReasoningEffort":false,"thinkingFormat":"zai","zaiToolStream":true},
 		reasoning: true,
 		input: ["text"],
+		cost: {
+			input: 0,
+			output: 0,
+			cacheRead: 0,
+			cacheWrite: 0,
+		},
+		contextWindow: 1000000,
+		maxTokens: 131072,
+	} satisfies Model<"openai-completions">,
+	"glm-5.4": {
+		id: "glm-5.4",
+		name: "GLM-5.4",
+		api: "openai-completions",
+		provider: "zai",
+		baseUrl: "https://api.z.ai/api/coding/paas/v4",
+		compat: {"supportsStore":false,"supportsDeveloperRole":false,"supportsReasoningEffort":false,"thinkingFormat":"zai","zaiToolStream":true},
+		reasoning: true,
+		input: ["text", "image"],
 		cost: {
 			input: 0,
 			output: 0,
