@@ -6,6 +6,10 @@
 
 - Removed the built-in `opencode` (OpenCode Zen) and `opencode-go` (OpenCode Go) providers and their model catalogs; `OPENCODE_API_KEY` is no longer read. Use a custom provider in `models.json` to keep using these endpoints.
 
+### Changed
+
+- Refreshed generated provider and image model catalogs from upstream; retired models (for example `claude-sonnet-4-5`, `devstral-medium-latest`, `pixtral-12b`, `mimo-v2.5-pro`) are no longer built in.
+
 ## [1.3.1] - 2026-11-07
 
 ### Fixed
