@@ -11,10 +11,10 @@
 
 ---
 
-**OpenABCode** is a coding agent that dynamically routes development tasks to the best-fit models:
+**OpenABCode** is a coding agent that dynamically routes development tasks to the best-fit model:
 
-- Google ecosystem development tasks (Android, Flutter, Firebase, Google Cloud, Chrome extensions, Google APIs) are routed to Gemini.
-- Code review, testing, algorithms, data analysis, and scripting are routed to ChatGPT.
+- Google ecosystem development tasks are routed to Gemini.
+- Code review and testing are routed to ChatGPT.
 - All other development tasks are routed to Claude.
 
 <p align="center">
