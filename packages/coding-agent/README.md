@@ -11,11 +11,23 @@
 
 ---
 
-OpenABCode is a Route-first terminal coding agent. Each prompt can be classified before the main turn, routed to your configured ChatGPT, Gemini, or Claude family model, and then executed through the same local tool loop. Use your own provider keys or the OpenABCode AI gateway for managed model access.
+**OpenABCode** is a coding agent that dynamically routes development tasks to the best-fit models:
+
+- Google ecosystem development tasks (Android, Flutter, Firebase, Google Cloud, Chrome extensions, Google APIs) are routed to Gemini.
+- Code review, testing, algorithms, data analysis, and scripting are routed to ChatGPT.
+- All other development tasks are routed to Claude.
+
+<p align="center">
+  <a href="https://openabcode.com">
+    <img alt="OpenABCode routes each task to Gemini, ChatGPT, or Claude" src="https://raw.githubusercontent.com/matrixmapai/openabcode/main/assets/routing-flow.svg" width="900">
+  </a>
+</p>
+
+With [Route mode](#route-mode) on, each prompt is classified before the turn and handed to your configured model for that family, which then works through the same local tools. The routing rules are customizable. Use the [OpenABCode Gateway](https://openabcode.com) (one API key for ChatGPT, Claude, and Gemini models) or bring your own provider keys and subscriptions.
 
 Adapt openabcode to your workflows, not the other way around, without having to fork and modify openabcode internals. Extend it with TypeScript [Extensions](#extensions), [Skills](#skills), [Prompt Templates](#prompt-templates), and [Themes](#themes). Put your extensions, skills, prompt templates, and themes in [OpenABCode Packages](#openabcode-packages) and share them with others via npm or git.
 
-OpenABCode ships with powerful defaults but skips features like sub agents and plan mode. Instead, you can ask openabcode to build what you want or install a third party openabcode package that matches your workflow.
+OpenABCode ships with powerful defaults but no built-in sub agents or plan mode. Both are available as [example extensions](examples/extensions), or you can ask openabcode to build what you want or install a third-party openabcode package that matches your workflow.
 
 OpenABCode runs in four modes: interactive, print or JSON, RPC for process integration, and an SDK for embedding in your own apps.
 
@@ -49,19 +61,23 @@ OpenABCode runs in four modes: interactive, print or JSON, RPC for process integ
 
 ## Quick Start
 
-```bash
-npm install -g --ignore-scripts @openabcode/coding-agent
-```
-
-`--ignore-scripts` disables dependency lifecycle scripts during install. OpenABCode does not require install scripts for normal npm installs.
-
-Installer alternative:
+Install with the hosted installer:
 
 ```bash
 curl -fsSL https://openabcode.com/install.sh | sh
 ```
 
-Use the OpenABCode AI gateway (one account for ChatGPT, Claude, and Gemini models). Create an API key at [openabcode.com/app/api-keys](https://openabcode.com/app/api-keys), then:
+Or use a package manager:
+
+```bash
+npm install -g @openabcode/coding-agent --ignore-scripts
+bun install -g @openabcode/coding-agent
+brew install matrixmapai/tap/openabcode
+```
+
+`--ignore-scripts` disables dependency lifecycle scripts during install. OpenABCode does not require install scripts for normal npm installs.
+
+Use the OpenABCode Gateway (one API key for ChatGPT, Claude, and Gemini models). Create an API key at [openabcode.com/dashboard/api-keys](https://openabcode.com/dashboard/api-keys), then:
 
 ```bash
 openabcode
@@ -143,7 +159,17 @@ See [docs/providers.md](docs/providers.md) for detailed setup instructions.
 
 ## Route Mode
 
-Route mode classifies each non-empty prompt before the main agent turn and selects one configured execution model from the OpenAI, Google, or Anthropic family. The selected model then runs the normal agent and tool loop.
+Route mode classifies each non-empty prompt before the main agent turn and selects one configured execution model from the ChatGPT (OpenAI), Gemini (Google), or Claude (Anthropic) family. The selected model then runs the normal agent and tool loop.
+
+Default rules:
+
+| Family | Tasks |
+|--------|-------|
+| Gemini | Tasks that specifically depend on the Google ecosystem: Android, Flutter, Firebase, Google Cloud, Chrome extensions, Google APIs. Kotlin or Gradle alone does not count. |
+| ChatGPT | Code review, testing, algorithms, data analysis, scripting, CI/CD pipelines |
+| Claude | Everything else: writing, editing, and debugging code, architecture, refactoring, migrations, UI |
+
+Rules, keywords, file extension and project marker mappings, and the default family can be overridden under `router` in `~/.openabcode/agent/settings.json` or `.openabcode/settings.json` (see [docs/usage.md#route-mode](docs/usage.md#route-mode)).
 
 Configure Route in the TUI:
 
@@ -163,7 +189,7 @@ Route · gpt-5.5 · gemini-3.5-flash · claude-opus-4-8
 
 These are the available Route choices, not the latest classification result. Every completed classification is persisted in the session JSONL as an `openabcode-routing` entry with the routing method (heuristic, sticky, or classifier), matched signals, selected family, execution model, previous model, and timestamp. Manually switching to a different family right after an auto-routed turn is recorded as an `openabcode-routing-feedback` entry, and Route resumes from that family when re-enabled.
 
-Route can use direct providers, OpenRouter, or the OpenABCode gateway. For example, `openabcode/gemini-3.1-flash-lite` is registered locally under the `openabcode` provider and routed by the gateway to Google's upstream provider.
+Route can use direct providers, OpenRouter, or the OpenABCode Gateway. For example, `openabcode/gemini-3.1-flash-lite` is registered locally under the `openabcode` provider and routed by the gateway to Google's upstream provider.
 
 See [docs/usage.md#route-mode](docs/usage.md#route-mode) for settings JSON, audit examples, fallback behavior, and troubleshooting.
 
