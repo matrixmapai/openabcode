@@ -8,7 +8,7 @@
   <a href="https://www.npmjs.com/package/@openabcode/coding-agent"><img alt="npm" src="https://img.shields.io/npm/v/@openabcode/coding-agent?style=flat-square" /></a>
 </p>
 
-**OpenABCode** is a coding agent that dynamically routes development tasks to the best-fit models:
+**OpenABCode** is a coding agent that dynamically routes development tasks to the best-fit model:
 
 - Google ecosystem development tasks are routed to Gemini.
 
