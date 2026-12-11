@@ -125,9 +125,12 @@ describe("Context overflow error handling", () => {
 	describe("GitHub Copilot (OAuth)", () => {
 		// Google model via Copilot
 		it.skipIf(!githubCopilotToken)(
-			"gemini-2.5-pro - should detect overflow via isContextOverflow",
+			"Gemini model - should detect overflow via isContextOverflow",
 			async () => {
-				const model = getModel("github-copilot", "gemini-3.8-flash");
+				// Copilot's Gemini lineup changes often (the catalog is regenerated on every build); use
+				// whichever Gemini model it currently lists instead of pinning an ID.
+				const model = getModels("github-copilot").find((candidate) => candidate.id.startsWith("gemini-"));
+				if (!model) throw new Error("GitHub Copilot lists no Gemini model");
 				const result = await testContextOverflow(model, githubCopilotToken!);
 				logResult(result);
 
